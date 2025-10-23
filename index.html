@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SeekSix</title>
+
+    <!-- ✅ Tailwind desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-primary': '#D4A017', // Mustard
+              'brand-primary-dark': '#B8860B', // Darker Mustard for hover
+              'brand-secondary': '#4A4A4A', // Marengo
+              'brand-secondary-dark': '#333333', // Darker Marengo for hover
+              'brand-accent': '#EAA800', // Lighter Mustard
+              'brand-accent-dark': '#CC9900', // Darker Mustard
+              'brand-light': '#F9FAFB', // Off-white for section backgrounds
+              'brand-dark': '#212121', // Dark text color
+            },
+            boxShadow: {
+              'subtle': '0 4px 20px 0 rgba(74, 74, 74, 0.08)',
+              'lifted': '0 10px 30px 0 rgba(74, 74, 74, 0.12)',
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0", transform: "scale(0.95)" },
+                "100%": { opacity: "1", transform: "scale(1)" }
+              }
+            },
+            animation: {
+              fadeIn: "fadeIn 0.25s ease-out"
+            }
+          }
+        }
+      };
+    </script>
+
+    <!-- ✅ Import maps -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.3",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+
+  <body class="bg-brand-light text-brand-dark">
+    <!-- 🔹 Root principal -->
+    <div id="root"></div>
+
+    <!-- ✅ Contenedor global para modales (importante para centrado y blur) -->
+    <div id="modal-root"></div>
+
+    <!-- 🔹 Entry point -->
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
